@@ -1,0 +1,22 @@
+{
+    "name": "be-06-background-job",
+    "version": "1.0.0",
+    "description": "FlyRank BE-06 Background Job Assignment",
+    "main": "server.js",
+    "scripts": {
+        "start": "node server.js",
+        "dev": "nodemon server.js"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "type": "commonjs",
+    "dependencies": {
+        "dotenv": "^18.0.10",
+        "express": "^5.3.0",
+        "inngest": "^4.27.0"
+    },
+    "devDependencies": {
+        "nodemon": "^3.1.14"
+    }
+}
