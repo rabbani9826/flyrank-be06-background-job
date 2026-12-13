@@ -1,6 +1,5 @@
 import { Inngest } from "inngest";
 
-// Create Inngest client
 export const inngest = new Inngest({
-    id: "report-api"
+    id: "be-06-background-job"
 });
