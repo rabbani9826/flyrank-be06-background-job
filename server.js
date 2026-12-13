@@ -1,11 +1,16 @@
-const express = require("express");
+import "dotenv/config";
+
+import express from "express";
+import { serve } from "inngest/express";
+
+import { inngest } from "./inngest/client.js";
+import { sayHello } from "./inngest/functions.js";
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
 app.use(express.json());
 
-// Health check endpoint
 app.get("/health", (req, res) => {
     res.status(200).json({
         status: "ok",
@@ -13,7 +18,14 @@ app.get("/health", (req, res) => {
     });
 });
 
-// Start server
+app.use(
+    "/api/inngest",
+    serve({
+        client: inngest,
+        functions: [sayHello]
+    })
+);
+
 app.listen(PORT, () => {
     console.log(`Server running at http://localhost:${PORT}`);
 });
